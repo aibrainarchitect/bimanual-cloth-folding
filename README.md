@@ -27,9 +27,8 @@ A binary success label can hide differences between two completed folds. For exa
 
 ## 3. Deformable cloth-folding simulation benchmark
 
-[![Dual-arm robot folding a garment in the deformable cloth simulator](assets/cloth-folding.gif)](assets/cloth-folding.mp4)
+![Dual-arm robot folding a garment in the deformable cloth simulator](assets/cloth-folding.gif)
 
-**[Open the full simulation recording · 16 s · MP4](assets/cloth-folding.mp4)**  
 Watch how the garment edge moves as the grippers lift, transfer and release the fabric. The clip demonstrates the benchmark environment. The recording length is not a hardware cycle time.
 
 I built a bimanual garment-folding simulation benchmark as a testbed for **online VLA reinforcement learning**, with deformable-cloth interactions and robot-motion dynamics. The benchmark is intended to support reproducible comparisons of folding quality, execution speed, and robot safety, including vibration-sensitive motion during faster execution.

@@ -25,23 +25,35 @@ I led the design of **two methods for evaluating completed folding trials**. The
 
 A binary success label can hide differences between two completed folds. For example, one garment may lie flat while another has a bunched edge. The linked article illustrates this distinction with final-state images from both speeds. It does not publish the scoring procedures for the two methods.
 
-## 3. Building a simulation benchmark for safety and real-time RL
+## 3. Deformable cloth-folding simulation benchmark
 
-I built a bimanual cloth-folding simulation and benchmark to evaluate robot safety and compare reinforcement learning policies under real-time execution constraints.
+I built a bimanual garment-folding simulation benchmark as a testbed for **online VLA reinforcement learning**, with deformable-cloth interactions and robot-motion dynamics. The benchmark is intended to support reproducible comparisons of folding quality, execution speed, and robot safety, including vibration-sensitive motion during faster execution.
 
-The benchmark varies the garment’s initial placement and grasp locations. Repeating those conditions across policies makes it possible to examine three questions together.
+This benchmark is **not** the source of the 25-second / 96% hardware result in Section 1. Those figures were measured during the earlier real-robot policy acceleration work.
 
-| Evaluation area | Question |
+The simulation and benchmark focus on the following evaluation dimensions:
+
+| Evaluation dimension | Purpose |
 | --- | --- |
-| Robot safety | Does the arm motion stay within the intended operating limits during rapid transitions? |
-| Real-time performance | Can the policy deliver the next action in time to keep both arms moving smoothly? |
-| Task quality | How does a faster cycle affect completion and the final shape of the garment? |
+| Deformable manipulation | Evaluate garment shape, contact interactions, and fabric displacement during bimanual folding. |
+| Robot dynamics and safety | Assess motion limits and vibration-sensitive behavior when accelerating execution. |
+| Task completion and quality | Distinguish completion of the folding sequence from the quality of the final garment alignment. |
+| Real-time policy execution | Compare policy behavior under online inference and control timing constraints. |
+| Online RL readiness | Provide a controlled environment for reward design and policy comparisons before real-robot deployment. |
 
-## 4. Reducing fabric slip with VLA-RL
+The benchmark includes variations in garment placement and grasp conditions. These are evaluation scenarios, not claims of validated sim-to-real generalization.
 
-**Experiments in progress.** I am testing whether reinforcement learning can reduce fabric slip during fast execution of a vision–language–action (VLA) policy. The reward combines two signals.
+**Simulation demo:** A bimanual cloth-folding benchmark video has been recorded. The media file will be linked here once it is uploaded to the repository.
 
-- **Stage progress** rewards advances through the folding sequence and helps distinguish a successful transfer from one that stalls after a slip.
-- **Final alignment error** penalizes displacement from the intended fold, even when the robot completes the motion sequence.
+## 4. Preparing online VLA-RL for faster, more stable folding
 
-The experiment asks whether the policy can preserve alignment at speed. The 25-second hardware result above comes from the earlier acceleration work. The effect of these reward signals is still under evaluation.
+**Research in progress — no online RL performance gain is claimed yet.** I am preparing online reinforcement learning experiments for a vision–language–action policy, using the simulation benchmark above to study the trade-off between execution speed, fabric slip, and final fold quality.
+
+The proposed reward combines two complementary signals:
+
+- **Folding-stage progress:** reward progress through intermediate folding stages and distinguish meaningful advancement from a motion that stalls or loses the garment.
+- **Final garment alignment error:** evaluate how closely the completed fold matches the intended configuration, beyond a binary success label.
+
+The experiments will examine whether progress-aware rewards can reduce fabric slip and preserve alignment during higher-speed bimanual motion. Robot safety and dynamic stability are evaluation considerations alongside task success.
+
+**Status distinction:** The 2× speedup and 96% success rate are **completed real-robot results** from policy/data/control optimization. The deformable simulation benchmark is **built**; its use for online VLA-RL policy improvement and the effect of the new reward design remain **under evaluation**.

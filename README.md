@@ -43,7 +43,9 @@ The simulation and benchmark focus on the following evaluation dimensions:
 
 The benchmark includes variations in garment placement and grasp conditions. These are evaluation scenarios, not claims of validated sim-to-real generalization.
 
-**Simulation demo:** A bimanual cloth-folding benchmark video has been recorded. The media file will be linked here once it is uploaded to the repository.
+**Simulation recording:** A full 16-second cloth-folding simulation was recorded for this benchmark. The complete MP4 is not yet present in this repository.
+
+**[Open the 1-second upload verification clip](assets/cloth_upload_test_1s.mp4)** — this is a small technical transfer test, **not** the complete cloth-folding demo or an online RL result. The complete recording will be linked here only after its file has actually been committed.
 
 ## 4. Preparing online VLA-RL for faster, more stable folding
 
